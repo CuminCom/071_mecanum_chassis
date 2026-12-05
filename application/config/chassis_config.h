@@ -23,7 +23,7 @@
 #define CHASSIS_CONFIG_WHEEL_COUNT              (4U)
 
 /** 车轮半径，单位 m。 */
-#define CHASSIS_CONFIG_WHEEL_RADIUS_M           (0.05f)
+#define CHASSIS_CONFIG_WHEEL_RADIUS_M           (0.08f)
 
 /**
  * 轮组中心到车辆中心的前后距离 a，单位 m。
@@ -31,7 +31,7 @@
  * 如果左右轮中心距为 L、前后轮中心距为 W，则：
  *   a = W / 2
  */
-#define CHASSIS_CONFIG_HALF_LENGTH_M            (0.25f)
+#define CHASSIS_CONFIG_HALF_LENGTH_M            (0.17f)
 
 /**
  * 轮组中心到车辆中心的左右距离 b，单位 m。
@@ -65,9 +65,9 @@
  * 当前是保守启动值，实验室按场地和安全距离确认后修改。
  */
 
-#define CHASSIS_CONFIG_CMD_MAX_VX_MPS            (0.10f)
-#define CHASSIS_CONFIG_CMD_MAX_VY_MPS            (0.10f)
-#define CHASSIS_CONFIG_CMD_MAX_OMEGA_RADPS       (0.25f)
+#define CHASSIS_CONFIG_CMD_MAX_VX_MPS            (1.0f)
+#define CHASSIS_CONFIG_CMD_MAX_VY_MPS            (1.0f)
+#define CHASSIS_CONFIG_CMD_MAX_OMEGA_RADPS       (1.57079633f) /* 0.25 rps */
 
 /* ==========================================================================
  * 3. M3508 / C620 减速与输出限制
@@ -77,7 +77,7 @@
 #define CHASSIS_CONFIG_GEAR_RATIO               (3591.0f / 187.0f)
 
 /** M3508 转子侧最大目标转速，单位 degree/s。 */
-#define CHASSIS_CONFIG_MAX_MOTOR_SPEED_DPS      (3000.0f)
+#define CHASSIS_CONFIG_MAX_MOTOR_SPEED_DPS      (14000.0f)
 
 /** 速度环允许输出的最大转矩电流指令。任务书要求不要超过 10000。 */
 #define CHASSIS_CONFIG_MAX_CURRENT_CMD          (8000.0f)
@@ -99,9 +99,9 @@
  *   DATA[6..7] -> 0x204
  */
 #define CHASSIS_CONFIG_MOTOR_RX_ID_LEFT_FRONT   (0x201U)
-#define CHASSIS_CONFIG_MOTOR_RX_ID_LEFT_REAR    (0x202U)
-#define CHASSIS_CONFIG_MOTOR_RX_ID_RIGHT_REAR   (0x203U)
-#define CHASSIS_CONFIG_MOTOR_RX_ID_RIGHT_FRONT  (0x204U)
+#define CHASSIS_CONFIG_MOTOR_RX_ID_LEFT_REAR    (0x203U)
+#define CHASSIS_CONFIG_MOTOR_RX_ID_RIGHT_REAR   (0x204U)
+#define CHASSIS_CONFIG_MOTOR_RX_ID_RIGHT_FRONT  (0x202U)
 
 /** 1~4 号 C620 共用的电流控制帧 ID。 */
 #define CHASSIS_CONFIG_MOTOR_TX_ID              (0x200U)
@@ -172,8 +172,8 @@
  *
  * 架空后若某轴方向相反，只修改这里。
  */
-#define CHASSIS_CONFIG_RC_FORWARD_SIGN           (+1.0f)
-#define CHASSIS_CONFIG_RC_LEFT_SIGN              (-1.0f)
+#define CHASSIS_CONFIG_RC_FORWARD_SIGN           (-1.0f)
+#define CHASSIS_CONFIG_RC_LEFT_SIGN              (+1.0f)
 #define CHASSIS_CONFIG_RC_CCW_SIGN               (-1.0f)
 
 /* ==========================================================================
@@ -245,7 +245,7 @@
  *
  * 完成 CAN、遥控和方向标定以前必须保持 0。
  */
-#define CHASSIS_CONFIG_FOUR_WHEEL_CONTROL_READY (0U)
+#define CHASSIS_CONFIG_FOUR_WHEEL_CONTROL_READY (1U)
 
 #if (CHASSIS_CONFIG_ESTOP_OUTPUT_MODE != \
      CHASSIS_CONFIG_ESTOP_MODE_CUT_POWER) && \

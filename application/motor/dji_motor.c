@@ -257,16 +257,15 @@ void MotorInit(void)
 /**
  * @brief 用一帧 0x200 同时发送四路电流指令
  *
- * DATA[0..1]：左前
- * DATA[2..3]：左后
- * DATA[4..5]：右后
- * DATA[6..7]：右前
+ * 电流槽位按 C620 反馈 ID 排列，与逻辑轮序独立。
  */
 uint8_t MotorSetCurrents(
     const int16_t current_cmd[DJI_MOTOR_COUNT])
 {
     uint16_t raw; /* 当前电流指令转换为 16 位原始数据，用于拆分发送 */
     uint8_t motor_index;
+    uint32_t tx_slot;
+    uint32_t used_slots = 0U;
 
     if (current_cmd == NULL)
     {
@@ -282,10 +281,18 @@ uint8_t MotorSetCurrents(
          motor_index < DJI_MOTOR_COUNT;
          ++motor_index)
     {
+        tx_slot = dji_motor_rx[motor_index].rx_id - 0x201U;
+        if ((tx_slot >= DJI_MOTOR_COUNT) ||
+            ((used_slots & (1U << tx_slot)) != 0U))
+        {
+            return 0U;
+        }
+        used_slots |= 1U << tx_slot;
+
         raw = (uint16_t)current_cmd[motor_index];
-        dji_motor_tx_buff[2U * motor_index] =
+        dji_motor_tx_buff[2U * tx_slot] =
             (uint8_t)(raw >> 8);
-        dji_motor_tx_buff[2U * motor_index + 1U] =
+        dji_motor_tx_buff[2U * tx_slot + 1U] =
             (uint8_t)(raw & 0xFFU);
     }
 
